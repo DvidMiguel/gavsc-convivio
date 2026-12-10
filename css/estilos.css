@@ -16,7 +16,7 @@ form{display:none;background:var(--card);border:1px solid var(--line);border-rad
 form.open{display:grid;gap:8px}
 input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
 .btn{border:0;background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-:root:not([data-theme="light"]) .btn{color:#0f2a1d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0f2a1d}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .ph{height:170px;background:repeating-linear-gradient(45deg,var(--line),var(--line) 10px,transparent 10px,transparent 20px);display:flex;align-items:center;justify-content:center;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover}.ph.g{height:auto;aspect-ratio:4/5;max-height:520px}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:center}.cnt{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:4px 8px;font-size:.8rem}
@@ -90,3 +90,4 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .resumen td+td{text-align:right;white-space:nowrap}
 .resumen tr.parcial td{font-style:italic;color:var(--mut)}
 .resumen tr.general td{border-top:2px solid var(--gold);font-weight:bold;font-size:1.08rem;color:var(--red)}
+.ph.g{aspect-ratio:3/2;max-height:none}

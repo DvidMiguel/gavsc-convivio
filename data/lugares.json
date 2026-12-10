@@ -74,5 +74,24 @@
       "nombre": "Otros"
     }
   ],
-  "lugares": []
+  "lugares": [
+    {
+      "id": "villa-victoria-ataco",
+      "etiqueta": "Montaña",
+      "nombre": "Mountain Villa Victoria · Ataco",
+      "link": "https://www.airbnb.com.sv/rooms/1223508485957490190?check_in=2026-12-16&check_out=2026-12-17&guests=7&adults=7",
+      "precio": 119,
+      "fechas": "16→17",
+      "notas": "Villa entera en Concepción de Ataco · ★ 4.88 · Favorito entre huéspedes\nHasta 12 huéspedes · 5 habitaciones · 7 camas · 4 baños (la tarifa base cubre 8 personas)\nJardines grandes, balcón, cocina equipada, comedor al aire libre, chimenea en un cuarto, aire acondicionado, wifi\n10 parqueos gratis dentro del complejo cerrado · a ~5 min a pie del parque de Ataco · Casa 1800 al lado\nLlegada 3:00 p. m. · salida 11:00 a. m.\nOjo: piden fotos de los DUI y placas antes de llegar; no fiestas (multa $500); música baja después de las 10 p. m. (multa $200); no fumar ($300); visitas $15 c/u. El anuncio dice que no ofrece agua caliente ni artículos básicos (toallas, jabón…), y algunas reseñas mencionan problemas en los baños.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/villa-victoria-ataco/1.jpg",
+        "img/lugares/villa-victoria-ataco/2.jpg",
+        "img/lugares/villa-victoria-ataco/3.jpg",
+        "img/lugares/villa-victoria-ataco/4.jpg",
+        "img/lugares/villa-victoria-ataco/5.jpg",
+        "img/lugares/villa-victoria-ataco/6.jpg",
+        "img/lugares/villa-victoria-ataco/7.jpg"
+      ]
+    }
+  ]
 }
