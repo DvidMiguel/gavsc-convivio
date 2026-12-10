@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Huella de la palabra secreta</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main>
+  <div class="login">
+    <h1 style="font-size:1.3rem">🔑 Huella de la palabra secreta</h1>
+    <p>Escribe la palabra secreta. Se calcula aquí mismo en tu teléfono; no se envía a ningún lado.</p>
+    <input id="p" type="password" placeholder="Palabra secreta" autocomplete="off">
+    <button class="btn" id="b">Calcular</button>
+    <textarea id="h" rows="3" readonly placeholder="Aquí aparece la huella para pegar en las reglas de Firebase"></textarea>
+    <button class="btn sec" id="c">Copiar</button>
+  </div>
+</main>
+<script>
+/* Debe usar el mismo APP que js/app.js */
+const APP = "gavsc-convivio";
+async function huella(palabra) {
+  const t = palabra.trim().toLowerCase().replace(/\s+/g, " ");
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(APP + ":" + t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+document.getElementById("b").onclick = async () => { document.getElementById("h").value = await huella(document.getElementById("p").value); };
+document.getElementById("c").onclick = () => { const h = document.getElementById("h"); h.select(); navigator.clipboard && navigator.clipboard.writeText(h.value); };
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "titulo": "Convivio GAVSC",
+  "subtitulo": "Una noche: 16→17 o 17→18 de diciembre",
+  "personas": [
+    {
+      "id": "carlitos",
+      "nombre": "Carlitos",
+      "foto": "img/avatar/carlitos.jpg"
+    },
+    {
+      "id": "deivid",
+      "nombre": "Deivid",
+      "foto": "img/avatar/deivid.jpg"
+    },
+    {
+      "id": "robert",
+      "nombre": "Robert",
+      "foto": "img/avatar/robert.jpg"
+    },
+    {
+      "id": "rodris",
+      "nombre": "Rodris",
+      "foto": "img/avatar/rodris.jpg"
+    },
+    {
+      "id": "jose",
+      "nombre": "Jose",
+      "foto": "img/avatar/jose.jpg"
+    },
+    {
+      "id": "juank",
+      "nombre": "JuanK",
+      "foto": "img/avatar/juank.jpg"
+    },
+    {
+      "id": "benja",
+      "nombre": "Benja",
+      "foto": "img/avatar/benja.jpg"
+    }
+  ],
+  "dividirEntre": 7,
+  "fechas": [
+    "16→17",
+    "17→18",
+    "16→17 o 17→18",
+    "Solo 16→17",
+    "Solo 17→18"
+  ],
+  "etiquetas": [
+    "Ciudad",
+    "Montaña",
+    "Playa",
+    "Otro"
+  ],
+  "categorias": [
+    {
+      "id": "comida",
+      "icono": "🍗",
+      "nombre": "Comida"
+    },
+    {
+      "id": "bebidas",
+      "icono": "🥤",
+      "nombre": "Bebidas"
+    },
+    {
+      "id": "transporte",
+      "icono": "🚗",
+      "nombre": "Transporte"
+    },
+    {
+      "id": "otros",
+      "icono": "🎁",
+      "nombre": "Otros"
+    }
+  ],
+  "lugares": []
+}
