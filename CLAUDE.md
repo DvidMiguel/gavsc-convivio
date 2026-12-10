@@ -43,6 +43,13 @@ Estado compartido `S` (Firestore en `espacios/<huella>/...` o `localStorage`):
 
 ## Flujo para agregar un Airbnb (Claude)
 
+Con el entorno "Descanso y convivio (Airbnb)" (permite www.airbnb.com.sv, www.airbnb.com, a0.muscache.com,
+dvidmiguel.github.io) se puede leer el anuncio: `curl` de la página → JSON en `<script id="data-deferred-state-0">`
+(título, descripción, reglas, comodidades, fotos `a0.muscache.com/im/pictures/...`). El precio no viene en ese
+HTML: abrir con Playwright, esperar ~12 s y buscar "$… USD Por 1 noche". Fotos de Airbnb: bajar con `?im_w=1200`,
+elegir 4–7 con hojas de contacto, `thumbnail((1000,1000))`, JPEG 82 (no necesitan recorte). Si el usuario manda
+capturas en vez de link:
+
 Igual que en descanso-navideno: recortar capturas (primer píxel no blanco + 5 % por lado,
 `thumbnail((1000,1000))`, JPEG 82) en `img/lugares/<id>/`, agregar al final de `lugares`
 (`ensure_ascii=False, indent=2`), `precio` como número, link sin rastreo con `check_in`/`check_out`
