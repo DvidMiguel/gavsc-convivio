@@ -316,6 +316,18 @@ function card(i) {
     const n = el("span", { className: "cnt", textContent: "1/" + pk.length });
     g.onscroll = () => { n.textContent = (Math.round(g.scrollLeft / g.clientWidth) + 1) + "/" + pk.length; };
     ph.append(n);
+    if (pk.length > 1) {
+      /* Flechas para computadora (con mouse); en el teléfono se ocultan por CSS y se desliza con el dedo */
+      let dest = null, t = 0;
+      const mover = d => {
+        const k = dest != null ? dest : Math.round(g.scrollLeft / g.clientWidth);
+        dest = (k + d + pk.length) % pk.length;
+        g.scrollTo({ left: dest * g.clientWidth, behavior: "smooth" });
+        clearTimeout(t); t = setTimeout(() => { dest = null; }, 700);
+      };
+      ph.append(el("button", { className: "flecha izq", type: "button", textContent: "‹", title: "Foto anterior", onclick: () => mover(-1) }),
+        el("button", { className: "flecha der", type: "button", textContent: "›", title: "Foto siguiente", onclick: () => mover(1) }));
+    }
     const c = el("span", { className: "ch", textContent: "＋ Foto" }); c.onclick = () => pick.click(); ph.append(c);
   } else {
     const l = el("label", { textContent: "📷 Agregar foto" }); l.onclick = () => pick.click(); ph.append(l);

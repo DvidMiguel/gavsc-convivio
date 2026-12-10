@@ -91,3 +91,9 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .resumen tr.parcial td{font-style:italic;color:var(--mut)}
 .resumen tr.general td{border-top:2px solid var(--gold);font-weight:bold;font-size:1.08rem;color:var(--red)}
 .ph.g{aspect-ratio:3/2;max-height:none}
+.flecha{display:none}
+@media (hover:hover) and (pointer:fine){
+.flecha{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;padding:0 0 4px;opacity:.75;transition:opacity .15s}
+.flecha:hover{opacity:1;background:rgba(0,0,0,.7)}
+.flecha.izq{left:10px}.flecha.der{right:10px}
+}
