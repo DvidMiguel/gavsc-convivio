@@ -91,6 +91,24 @@
         "img/lugares/villa-victoria-ataco/6.jpg",
         "img/lugares/villa-victoria-ataco/7.jpg"
       ]
+    },
+    {
+      "id": "cabana-apaneca-bosque",
+      "etiqueta": "Montaña",
+      "nombre": "Cabaña en el bosque · Apaneca",
+      "link": "https://www.airbnb.com.sv/rooms/1182122319383371097?check_in=2026-12-16&check_out=2026-12-17&guests=7&adults=7",
+      "precio": 192,
+      "fechas": "16→17",
+      "notas": "Cabaña entera de madera en Apaneca · ★ 4.77 (205 evaluaciones) · Favorito entre huéspedes\nHasta 12 huéspedes · 4 habitaciones · 9 camas · 3 baños\nCamas: queen · king · 2 matrimoniales + litera · 1 matrimonial (y 5 sofás en dos salas)\nChimenea adentro, lugar para fogata, parrilla y cocina exterior, comedor al aire libre, jardín con kiosko, agua caliente, parqueo gratis\nEn el bosque, a ~10 min en carro de la Ruta de las Flores (Apaneca, Ataco, laberinto de Café Albania)\nOjo: no fiestas, no mascotas, no fumar; cambios de horario $30 por hora. No tiene aire acondicionado ni artículos básicos, y no indica detectores de humo/monóxido. Algunas reseñas mencionan camino de tierra y portones sin rótulo.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/cabana-apaneca-bosque/1.jpg",
+        "img/lugares/cabana-apaneca-bosque/2.jpg",
+        "img/lugares/cabana-apaneca-bosque/3.jpg",
+        "img/lugares/cabana-apaneca-bosque/4.jpg",
+        "img/lugares/cabana-apaneca-bosque/5.jpg",
+        "img/lugares/cabana-apaneca-bosque/6.jpg",
+        "img/lugares/cabana-apaneca-bosque/7.jpg"
+      ]
     }
   ]
 }
