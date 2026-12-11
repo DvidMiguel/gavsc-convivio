@@ -190,7 +190,8 @@ function pie() {
 /* ---------- datos combinados ---------- */
 function items() {
   const base = DATA.lugares.map(x => ({ ...x, propio: false }));
-  const prop = Object.entries(S.propios).map(([id, x]) => ({ ...x, id, propio: true }));
+  /* Los agregados sin nombre son registros incompletos (p. ej. un botón tocado justo después de borrar): no se muestran */
+  const prop = Object.entries(S.propios).filter(([, x]) => String(x.nombre || "").trim()).map(([id, x]) => ({ ...x, id, propio: true }));
   return base.concat(prop).map(x => {
     const y = { ...x, ...(S.cambios[x.id] || {}) };
     const extra = Object.values(S.fotos).filter(f => f.lugar === x.id).sort((a, b) => a.t - b.t).map(f => f.data);
@@ -289,6 +290,7 @@ function formAgregar() {
     el("label", { textContent: "Foto (opcional)" }), ph, go);
   f.onsubmit = e => {
     e.preventDefault();
+    if (!nm.value.trim()) { alert("Ponle nombre al Airbnb 🙂"); nm.focus(); return; }
     const add = p => {
       f.classList.remove("open");
       store.guardarPropio({ id: "u" + Date.now(), etiqueta: DATA.etiquetas.length ? tg.value : "",
@@ -351,7 +353,7 @@ function card(i) {
   const row = el("div", { className: "row" });
   const u = safeUrl(i.link);
   if (u) row.append(el("a", { className: "btn", href: u, target: "_blank", rel: "noopener noreferrer", textContent: "Ver en Airbnb" }));
-  const guardar = o => i.propio ? store.guardarPropio({ id: i.id, ...o }) : store.setCambio(i.id, o);
+  const guardar = o => i.propio ? (S.propios[i.id] && store.guardarPropio({ id: i.id, ...o })) : store.setCambio(i.id, o);
   if (DATA.etiquetas.length) row.append(boton("🏷️", "Cambiar etiqueta", () => {
     const t = DATA.etiquetas; guardar({ etiqueta: t[(t.indexOf(i.etiqueta) + 1) % t.length] });
   }));
@@ -409,7 +411,9 @@ function editar(i) {
       const antes = k === "precio" ? i.precioN : (i[k] || "");
       if (antes !== nuevo[k]) o[k] = nuevo[k];
     });
-    if (Object.keys(o).length) i.propio ? store.guardarPropio({ id: i.id, ...o }) : store.setCambio(i.id, o);
+    if (!Object.keys(o).length) return;
+    if (i.propio) { if (S.propios[i.id]) store.guardarPropio({ id: i.id, ...o }); }
+    else store.setCambio(i.id, o);
   });
 }
 
