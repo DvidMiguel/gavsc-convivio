@@ -99,7 +99,7 @@
       "link": "https://www.airbnb.com.sv/rooms/1182122319383371097?check_in=2026-12-16&check_out=2026-12-17&guests=7&adults=7",
       "precio": 192,
       "fechas": "16→17",
-      "notas": "Cabaña entera de madera en Apaneca · ★ 4.77 (205 evaluaciones) · Favorito entre huéspedes\nHasta 12 huéspedes · 4 habitaciones · 9 camas · 3 baños\nCamas: queen · king · 2 matrimoniales + litera · 1 matrimonial (y 5 sofás en dos salas)\nChimenea adentro, lugar para fogata, parrilla y cocina exterior, comedor al aire libre, jardín con kiosko, agua caliente, parqueo gratis\nEn el bosque, a ~10 min en carro de la Ruta de las Flores (Apaneca, Ataco, laberinto de Café Albania)\nOjo: no fiestas, no mascotas, no fumar; cambios de horario $30 por hora. No tiene aire acondicionado ni artículos básicos, y no indica detectores de humo/monóxido. Algunas reseñas mencionan camino de tierra y portones sin rótulo.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "notas": "Cabaña entera de madera en Apaneca · ★ 4.77 · Favorito entre huéspedes\nHasta 12 huéspedes · 4 habitaciones · 9 camas · 3 baños\nCamas: queen · king · 2 matrimoniales + litera · 1 matrimonial (y 5 sofás en dos salas)\nChimenea adentro, lugar para fogata, parrilla y cocina exterior, comedor al aire libre, jardín con kiosko, agua caliente, parqueo gratis\nEn el bosque, a ~10 min en carro de la Ruta de las Flores (Apaneca, Ataco, laberinto de Café Albania)\nOjo: no fiestas, no mascotas, no fumar; cambios de horario $30 por hora. No tiene aire acondicionado ni artículos básicos, y no indica detectores de humo/monóxido. Algunas reseñas mencionan camino de tierra y portones sin rótulo.\nConfirmar disponibilidad y precio final en Airbnb.",
       "fotos": [
         "img/lugares/cabana-apaneca-bosque/1.jpg",
         "img/lugares/cabana-apaneca-bosque/2.jpg",
@@ -108,6 +108,78 @@
         "img/lugares/cabana-apaneca-bosque/5.jpg",
         "img/lugares/cabana-apaneca-bosque/6.jpg",
         "img/lugares/cabana-apaneca-bosque/7.jpg"
+      ]
+    },
+    {
+      "id": "casa-diego-juayua",
+      "etiqueta": "Montaña",
+      "nombre": "Casa Diego · Juayúa (casa de cristal)",
+      "link": "https://www.airbnb.com.sv/rooms/1637058234247493372?check_in=2026-12-17&check_out=2026-12-18&guests=7&adults=7",
+      "precio": 262,
+      "fechas": "17→18",
+      "notas": "Casa entera de cristal en la montaña de Juayúa · ★ 4.81 · Favorito entre huéspedes\nHasta 10 huéspedes · 3 habitaciones · 5 camas (1 king, 2 queen y más) · 2 baños completos + medio baño\nVistas de 360° a montañas y volcanes, aire acondicionado en cada cuarto, wifi Starlink, cocina, parrilla, comedor y cocina al aire libre, jardín privado, juegos de mesa, consola de juegos\nIncluye toallas, ropa de cama, artículos de baño, café y té\nOjo: para subir se REQUIERE pick-up 4x4 (sedán y SUV no suben). Si no, se deja el carro en el restaurante Simmer Down y ellos dan transporte con costo extra (reservar con 3 días de anticipación). Llegar a las 3 p. m., antes de que oscurezca. No mascotas, no fumar; sin lavandería; no tiene detectores de humo ni de monóxido.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/casa-diego-juayua/1.jpg",
+        "img/lugares/casa-diego-juayua/2.jpg",
+        "img/lugares/casa-diego-juayua/3.jpg",
+        "img/lugares/casa-diego-juayua/4.jpg",
+        "img/lugares/casa-diego-juayua/5.jpg",
+        "img/lugares/casa-diego-juayua/6.jpg",
+        "img/lugares/casa-diego-juayua/7.jpg"
+      ]
+    },
+    {
+      "id": "villa-luvier-juayua",
+      "etiqueta": "Montaña",
+      "nombre": "Villa Luvier · Juayúa",
+      "link": "https://www.airbnb.com.sv/rooms/1111776075934833548?check_in=2026-12-17&check_out=2026-12-18&guests=7&adults=7",
+      "precio": 165,
+      "fechas": "17→18",
+      "notas": "Residencia entera en las fincas de café de Juayúa · ★ 4.9 · Favorito entre huéspedes\nHasta 10 huéspedes · 3 habitaciones · 7 camas (queen, literas) · 2 baños\nTerraza con vista al valle y los volcanes, fogata, comedor al aire libre, jardín con columpios y hamaca, cocina completa con máquina de espresso, TV con Netflix, juegos de mesa, parqueo para 4 carros\nIncluye toallas, sábanas, jabón y papel higiénico; no incluye comida\nOjo: camino de tierra; recomiendan camioneta, SUV o 4x4 y llegar de día. Horas de silencio de 8 p. m. a 7 a. m. No fiestas, no mascotas, no fumar; no indica detectores de humo ni de monóxido.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/villa-luvier-juayua/1.jpg",
+        "img/lugares/villa-luvier-juayua/2.jpg",
+        "img/lugares/villa-luvier-juayua/3.jpg",
+        "img/lugares/villa-luvier-juayua/4.jpg",
+        "img/lugares/villa-luvier-juayua/5.jpg",
+        "img/lugares/villa-luvier-juayua/6.jpg",
+        "img/lugares/villa-luvier-juayua/7.jpg"
+      ]
+    },
+    {
+      "id": "casa-amplia-ataco",
+      "etiqueta": "Montaña",
+      "nombre": "Casa amplia en Ataco (centro)",
+      "link": "https://www.airbnb.com.sv/rooms/45470067?check_in=2026-12-17&check_out=2026-12-18&guests=7&adults=7",
+      "precio": 255,
+      "fechas": "17→18",
+      "notas": "Casa entera en el centro de Concepción de Ataco, a pocas cuadras de la iglesia, el parque y los restaurantes · ★ 4.93 · Favorito entre huéspedes\nHasta 14 huéspedes · 3 habitaciones · 6 camas (queen, matrimoniales, sofá cama) · 3 baños\nMesa de billar, futbolín, chimenea eléctrica, TV con Netflix, cocina equipada, patio con comedor y parrilla (carbón gratis; gas $15), lavadora y secadora, 2 parqueos + calle\nIncluye café y pan de la zona, agua en dispensador, condimentos y artículos básicos; una persona encargada les entrega las llaves\nOjo: no tiene aire acondicionado ni detector de monóxido. Horas de silencio de 11 p. m. a 5 a. m. No mascotas, no fumar.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/casa-amplia-ataco/1.jpg",
+        "img/lugares/casa-amplia-ataco/2.jpg",
+        "img/lugares/casa-amplia-ataco/3.jpg",
+        "img/lugares/casa-amplia-ataco/4.jpg",
+        "img/lugares/casa-amplia-ataco/5.jpg",
+        "img/lugares/casa-amplia-ataco/6.jpg",
+        "img/lugares/casa-amplia-ataco/7.jpg"
+      ]
+    },
+    {
+      "id": "nube-viajera-apaneca",
+      "etiqueta": "Montaña",
+      "nombre": "Nube Viajera · Apaneca (con piscina)",
+      "link": "https://www.airbnb.com.sv/rooms/1663122388747479561?check_in=2026-12-17&check_out=2026-12-18&guests=7&adults=7",
+      "precio": 172,
+      "fechas": "17→18",
+      "notas": "Cabaña rústica entera en un residencial privado con seguridad en Apaneca · ★ 4.89 · Favorito entre huéspedes\nHasta 10 huéspedes · 3 habitaciones · 7 camas (1 queen, 2 matrimoniales, 2 individuales) · 2 baños\nPiscina privada, chimenea de leña, fogata, parrilla y cocina exterior, comedor al aire libre, sala de juegos, jardín con columpio, aire acondicionado, paneles solares por si se va la luz, parqueo gratis\nPrecio con descuento: $172 (normal $203). A ~10 min a pie del Parque Deportivo de Apaneca\nOjo: Airbnb indica que NO tiene agua caliente (preguntar al anfitrión). La leña para la chimenea hay que pedirla con anticipación. Una reseña dice que es difícil de encontrar de noche.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/nube-viajera-apaneca/1.jpg",
+        "img/lugares/nube-viajera-apaneca/2.jpg",
+        "img/lugares/nube-viajera-apaneca/3.jpg",
+        "img/lugares/nube-viajera-apaneca/4.jpg",
+        "img/lugares/nube-viajera-apaneca/5.jpg",
+        "img/lugares/nube-viajera-apaneca/6.jpg",
+        "img/lugares/nube-viajera-apaneca/7.jpg"
       ]
     }
   ]
