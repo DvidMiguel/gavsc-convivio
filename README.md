@@ -1,13 +1,13 @@
 # 🎄 Convivio GAVSC
 
-Página para que los 7 elijamos el Airbnb del convivio (una noche: 16→17 o 17→18 de diciembre)
+Página para que elijamos el Airbnb del convivio (una noche: 16→17 o 17→18 de diciembre)
 y armemos el presupuesto. Funciona con **GitHub Pages** (sin servidor) y está pensada para el teléfono.
 
 ## Pestañas
 
 | Pestaña | Qué hay |
 |---|---|
-| 🏡 Airbnb | Las opciones, con foto, precio **total** de la noche y **por persona** (÷7). Botón "＋ Agregar Airbnb" para agregar desde el teléfono |
+| 🏡 Airbnb | Las opciones, con foto, precio **total** de la noche y **por persona** (÷`dividirEntre`, hoy 6). Botón "＋ Agregar Airbnb" para agregar desde el teléfono |
 | ⭐ Favoritos | Solo los que tienen al menos un ⭐. Ordenados por cantidad de ⭐; si empatan, el más barato primero; luego por nombre. El #1 lleva 🏆 |
 | 💰 Presupuesto | El Airbnb #1 de Favoritos + los gastos por categoría (comida, bebidas, transporte, otros) y un resumen con total y por persona |
 
@@ -36,7 +36,7 @@ Lo más fácil es usar "＋ Agregar Airbnb" en la página. Para dejarlo fijo en 
   "id": "villa-el-tunco",
   "etiqueta": "Playa",
   "nombre": "Villa en El Tunco",
-  "link": "https://www.airbnb.com/rooms/...?check_in=2026-12-16&check_out=2026-12-17&guests=7&adults=7",
+  "link": "https://www.airbnb.com/rooms/...?check_in=2026-12-16&check_out=2026-12-17&guests=6&adults=6",
   "precio": 180,
   "fechas": "16→17",
   "notas": "3 cuartos\nPiscina",
@@ -46,7 +46,7 @@ Lo más fácil es usar "＋ Agregar Airbnb" en la página. Para dejarlo fijo en 
 
 - `precio`: **número**, el total de la noche para todo el grupo (sin `$`).
 - `"noDisponible": true` (opcional) lo marca como no disponible.
-- `dividirEntre` (arriba en el JSON) es el divisor de "por persona" (7).
+- `dividirEntre` (arriba en el JSON) es el divisor de "por persona" (hoy 6: somos 6 aunque salgan 7 caras).
 
 ## Palabra secreta (Firebase)
 

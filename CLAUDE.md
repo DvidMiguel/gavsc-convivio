@@ -1,6 +1,6 @@
 # Contexto del proyecto (para Claude)
 
-Sitio estático en **GitHub Pages** para que 7 amigos elijan el Airbnb del convivio navideño y armen
+Sitio estático en **GitHub Pages** para que el grupo elija el Airbnb del convivio navideño y armen
 el presupuesto. Copia adaptada de `DvidMiguel/descanso-navideno`. **Primero móvil**. Interfaz en **español**.
 
 - URL: https://dvidmiguel.github.io/gavsc-convivio/
@@ -38,8 +38,8 @@ Estado compartido `S` (Firestore en `espacios/<huella>/...` o `localStorage`):
 - Solo se dice **favorito** (no "like"). Favoritos = lugares con ≥1 ⭐; orden: no disponibles al final,
   más ⭐, más barato, nombre (`ranking()`). `ganador()` = primero disponible.
 - Presupuesto: Airbnb = precio del `ganador()`; gastos agrupados por categoría con subtotal;
-  resumen: cada categoría, "Total gastos", Airbnb, Total general; cada uno con total y ÷`dividirEntre` (7).
-- Tarjeta Airbnb: caja "Total" y "Por persona (÷7)".
+  resumen: cada categoría, "Total gastos", Airbnb, Total general; cada uno con total y ÷`dividirEntre` (hoy **6**; las caras siguen siendo 7).
+- Tarjeta Airbnb: caja "Total" y "Por persona (÷dividirEntre)".
 
 ## Flujo para agregar un Airbnb (Claude)
 
@@ -53,7 +53,7 @@ capturas en vez de link:
 Igual que en descanso-navideno: recortar capturas (primer píxel no blanco + 5 % por lado,
 `thumbnail((1000,1000))`, JPEG 82) en `img/lugares/<id>/`, agregar al final de `lugares`
 (`ensure_ascii=False, indent=2`), `precio` como número, link sin rastreo con `check_in`/`check_out`
-de la noche elegida (diciembre 2026) y `guests=7&adults=7`, notas solo de lo visible + "Confirmar
+de la noche elegida (diciembre 2026) y `guests=6&adults=6` (somos 6), notas solo de lo visible + "Confirmar
 disponibilidad y precio final en Airbnb." Probar con Playwright en móvil (`config.js` → `null`
 interceptando la ruta). Commit en español y push a `main`.
 
