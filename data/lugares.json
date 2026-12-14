@@ -181,6 +181,60 @@
         "img/lugares/nube-viajera-apaneca/6.jpg",
         "img/lugares/nube-viajera-apaneca/7.jpg"
       ]
+    },
+    {
+      "id": "casa-a-juayua",
+      "etiqueta": "Montaña",
+      "nombre": "Casa A · Juayúa",
+      "link": "https://www.airbnb.com.sv/rooms/1570570550220907115?check_in=2026-12-17&check_out=2026-12-18&guests=6&adults=6",
+      "precio": 140,
+      "fechas": "17→18",
+      "notas": "Casa entera de campo en las fincas de café de Juayúa · ★ 5.0 · Favorito entre huéspedes\nHasta 8 huéspedes · 3 habitaciones · 7 camas (king, matrimonial, literas) · 2 baños\nSala con ventanales en forma de A, terraza con vista a montañas y volcanes (atardeceres), comedor con vista, parrilla de carbón, wifi y TV con streaming, agua caliente, parqueo gratis; se admiten mascotas\nPrecio con descuento: $140 (normal $155)\nOjo: los últimos 500 m son calle de tierra; recomiendan carro alto (4x2 sirve). Fumar solo afuera. No indica detectores de humo ni de monóxido.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/casa-a-juayua/1.jpg",
+        "img/lugares/casa-a-juayua/2.jpg",
+        "img/lugares/casa-a-juayua/3.jpg",
+        "img/lugares/casa-a-juayua/4.jpg",
+        "img/lugares/casa-a-juayua/5.jpg",
+        "img/lugares/casa-a-juayua/6.jpg",
+        "img/lugares/casa-a-juayua/7.jpg"
+      ]
+    },
+    {
+      "id": "casa-apaneca-villas-suizas",
+      "etiqueta": "Montaña",
+      "nombre": "Casa Apaneca · Villas Suizas (fogata)",
+      "link": "https://www.airbnb.com.sv/rooms/755125397723484532?check_in=2026-12-17&check_out=2026-12-18&guests=6&adults=6",
+      "precio": 141,
+      "fechas": "17→18",
+      "notas": "Casa entera en el complejo privado Villas Suizas I de Apaneca, con seguridad 24/7 · ★ 4.88 · Favorito entre huéspedes · Superanfitriona\nHasta 10 huéspedes · 5 habitaciones · 8 camas · 3 baños\nJardín con kiosko iluminado y fogata, parrilla, comedor para grupo grande, chimenea decorativa, casa club con canchas de fútbol y básquet, lavadora, 3 parqueos; se llega en cualquier carro\nA 2 min del Laberinto de Albania y 10 min de la Laguna Verde; ~5 min a pie del parque de Apaneca\nPrecio con descuento: $141 (normal $153)\nOjo: no incluye comida ni agua para tomar; avisan que por el viento puede haber algo de polvo y que de noche hace frío (llevar abrigo). Silencio de 10 p. m. a 5 a. m.; no fiestas; no fumar adentro.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/casa-apaneca-villas-suizas/1.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/2.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/3.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/4.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/5.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/6.jpg",
+        "img/lugares/casa-apaneca-villas-suizas/7.jpg"
+      ]
+    },
+    {
+      "id": "villa-verde-apaneca",
+      "etiqueta": "Montaña",
+      "nombre": "Villa Verde · Apaneca",
+      "link": "https://www.airbnb.com.sv/rooms/1738368871751964805?check_in=2026-12-16&check_out=2026-12-17&guests=6&adults=6",
+      "precio": 200,
+      "fechas": "16→17",
+      "notas": "Casa de campo entera en residencial privada de Apaneca · ★ 5.0 · Favorito entre huéspedes\nHasta 10 huéspedes · 4 habitaciones · 8 camas (queen, individuales, litera, sofá cama) · 2 baños completos + medio baño\nTerraza y jardín con fogata y parrilla, 2 salas, cocina equipada, juegos de mesa, aire acondicionado, agua caliente\nA pocos pasos del Parque Deportivo y ~5 min a pie del parque de Apaneca; a 8 min de Ataco\nOjo: Airbnb indica que no ofrece artículos básicos (toallas, jabón…). Piden el nombre completo de todos antes de llegar. Silencio de 10 p. m. a 9 a. m.; no fiestas, no mascotas, no fumar adentro. Revisar la política de cancelación (una tarifa es no reembolsable).\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/villa-verde-apaneca/1.jpg",
+        "img/lugares/villa-verde-apaneca/2.jpg",
+        "img/lugares/villa-verde-apaneca/3.jpg",
+        "img/lugares/villa-verde-apaneca/4.jpg",
+        "img/lugares/villa-verde-apaneca/5.jpg",
+        "img/lugares/villa-verde-apaneca/6.jpg",
+        "img/lugares/villa-verde-apaneca/7.jpg"
+      ]
     }
   ]
 }
