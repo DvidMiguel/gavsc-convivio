@@ -29,10 +29,11 @@ let PERSONAS = {};
 let DIV = 7;
 let S = { cambios: {}, propios: {}, fotos: {}, gastos: {}, favs: {} };
 let store = null, quien = null, salir = null;
-let cur = "airbnb", tagF = "", pendiente = false;
+let cur = "airbnb", tagF = "", pendiente = false, arrastrando = false;
 
 /* ---------- utilidades ---------- */
 function el(t, p, k) { const e = document.createElement(t); Object.assign(e, p || {}); (k || []).forEach(x => e.append(x)); return e; }
+function conId(id, e) { e.dataset.id = id; return e; }
 function safeUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; } }
 function shrink(file, cb) {
   const r = new FileReader();
@@ -65,9 +66,9 @@ function boton(txt, title, fn, extra) {
   b.setAttribute("aria-label", title); b.onclick = fn; return b;
 }
 
-/* No redibujar mientras alguien escribe; se redibuja al terminar */
+/* No redibujar mientras alguien escribe o arrastra; se redibuja al terminar */
 function renderSoon() {
-  if (document.querySelector("form.open, dialog[open]")) { pendiente = true; return; }
+  if (arrastrando || document.querySelector("form.open, dialog[open]")) { pendiente = true; return; }
   render();
 }
 function alTerminar() { if (pendiente) { pendiente = false; render(); } }
@@ -418,7 +419,7 @@ function editar(i) {
 }
 
 /* ---------- presupuesto ---------- */
-function gastos() { return Object.entries(S.gastos).map(([id, g]) => ({ ...g, id, montoN: num(g.monto) || 0 })).sort((a, b) => (a.t || 0) - (b.t || 0)); }
+function gastos() { return Object.entries(S.gastos).map(([id, g]) => ({ ...g, id, montoN: num(g.monto) || 0 })).sort((a, b) => (a.orden ?? Infinity) - (b.orden ?? Infinity) || (a.t || 0) - (b.t || 0)); }
 
 function editarGasto(g) {
   dialogo(g ? "✏️ Editar gasto" : "＋ Nuevo gasto", (f, campo) => {
@@ -459,12 +460,24 @@ function renderPresupuesto(m) {
     const sub = lista.reduce((s, g) => s + g.montoN, 0);
     totales.push([c.icono + " " + c.nombre, sub, c.id, lista]);
     const caja = el("div", { className: "caja" }, [el("h3", { textContent: c.icono + " " + c.nombre })]);
-    lista.forEach(g => caja.append(el("div", { className: "gasto" }, [
+    const filas = el("div", { className: "filas" });
+    lista.forEach(g => filas.append(conId(g.id, el("div", { className: "gasto" }, [
+      ...(lista.length > 1 ? [el("span", { className: "asa", textContent: "☰", title: "Arrastrar para ordenar" })] : []),
       el("span", { className: "concepto" }, [el("strong", { textContent: g.concepto }), ...(PERSONAS[g.por] ? [el("small", { textContent: "Lo agregó " + PERSONAS[g.por].nombre })] : [])]),
       el("span", { className: "monto" }, [el("b", { textContent: dinero(g.montoN) }), el("small", { textContent: cu(g.montoN) + " c/u" })]),
       boton("✏️", "Editar gasto", () => editarGasto(g), "sm"),
       boton("🗑️", "Eliminar gasto", () => { if (confirm("¿Eliminar \"" + g.concepto + "\"?")) store.borrarGasto(g.id); }, "sm")
-    ])));
+    ]))));
+    caja.append(filas);
+    if (lista.length > 1 && window.Sortable) Sortable.create(filas, {
+      handle: ".asa", animation: 160, forceFallback: true, fallbackTolerance: 3, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
+      onStart: () => { arrastrando = true; },
+      onEnd: () => {
+        arrastrando = false;
+        [...filas.children].forEach((f, k) => { const g = S.gastos[f.dataset.id]; if (g && g.orden !== k) store.guardarGasto({ id: f.dataset.id, orden: k }); });
+        pendiente = false; render();
+      }
+    });
     caja.append(el("div", { className: "subtotal" }, [el("span", { textContent: "Subtotal" }), el("span", { textContent: dinero(sub) + " · " + cu(sub) + " c/u" })]));
     m.append(caja);
   });

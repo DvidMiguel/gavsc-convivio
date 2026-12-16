@@ -108,3 +108,7 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .flecha:hover{opacity:1;background:rgba(0,0,0,.7)}
 .flecha.izq{left:10px}.flecha.der{right:10px}
 }
+.gasto .asa{font-size:1.25rem;color:var(--mut);cursor:grab;touch-action:none;padding:4px 6px 4px 0;user-select:none;-webkit-user-select:none}
+.filas .gasto:first-child{border-top:0}
+.sortable-ghost{opacity:.35}
+.sortable-chosen{background:var(--card,rgba(0,0,0,.05));box-shadow:0 8px 20px rgba(0,0,0,.25);border-radius:8px}
