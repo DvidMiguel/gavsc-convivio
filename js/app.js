@@ -76,7 +76,7 @@ function alTerminar() { if (pendiente) { pendiente = false; render(); } }
 /* ---------- nieve ---------- */
 for (let i = 0; i < 22; i++) {
   const s = el("span", { className: "snow", textContent: "❄" });
-  s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = (8 + Math.random() * 10) + "px";
+  s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = (5 + Math.random() * 10) + "px";
   s.style.animationDuration = (8 + Math.random() * 10) + "s"; s.style.animationDelay = (-Math.random() * 14) + "s";
   document.body.append(s);
 }
