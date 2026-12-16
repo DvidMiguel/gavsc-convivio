@@ -5,6 +5,7 @@ el presupuesto. Copia adaptada de `DvidMiguel/descanso-navideno`. **Primero móv
 
 - URL: https://dvidmiguel.github.io/gavsc-convivio/
 - Deploy: GitHub Pages desde `main` / raíz. Sin build, sin npm: HTML + CSS + JS (módulo ES).
+- Caché: GitHub Pages manda `max-age=600`. Al cambiar `js/app.js` o `css/estilos.css`, subir el `?v=` en `index.html` para que los teléfonos tomen la versión nueva.
 - Una sola noche: **16→17 o 17→18 de diciembre de 2026**.
 
 ## Archivos
