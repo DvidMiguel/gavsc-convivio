@@ -112,3 +112,16 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .filas .gasto:first-child{border-top:0}
 .sortable-ghost{opacity:.35}
 .sortable-chosen{background:var(--card,rgba(0,0,0,.05));box-shadow:0 8px 20px rgba(0,0,0,.25);border-radius:8px}
+.note .sellos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.note .sellos span{background:rgba(226,176,74,.18);color:var(--gold);border:1px solid rgba(226,176,74,.55);border-radius:999px;padding:2px 10px;font-weight:bold;font-size:.85rem}
+.note .cap{margin-bottom:8px;padding:6px 10px;border-left:3px solid var(--green);background:rgba(127,127,127,.08);border-radius:6px}
+.note .cap b{color:var(--green)}
+.note .desc{white-space:pre-wrap}
+.fila.p1{border:2px solid #d4a72c;padding:12px 8px 12px 12px;box-shadow:0 4px 14px rgba(212,167,44,.35)}
+.fila.p1 .num{background:linear-gradient(135deg,#f7d774,#c8941e);color:#3b2a00;flex-basis:42px;min-width:42px;height:42px;font-size:1.25rem}
+.fila.p1 .mini{width:84px;height:84px;flex-basis:84px}
+.fila.p1 .info strong{font-size:1.1rem}
+.fila.p2{border:2px solid #b8c0c8}
+.fila.p2 .num{background:linear-gradient(135deg,#eef1f4,#9aa3ad);color:#2b3136}
+.fila.p3{border:2px solid #c08457}
+.fila.p3 .num{background:linear-gradient(135deg,#e7a977,#9a5b2e);color:#2e1607}

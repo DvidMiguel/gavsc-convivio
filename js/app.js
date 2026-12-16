@@ -255,11 +255,32 @@ function renderFavoritos(m) {
 }
 
 /* Fila compacta para la pestaña Favoritos */
+/* Notas en 3 bloques: ★ y "Favorito…" · huéspedes y camas · descripción */
+function notaRica(txt) {
+  const lineas = txt.split("\n");
+  const partes = lineas[0].split(" · ");
+  const esSello = t => /^★|Favorito entre huéspedes|Superanfitri/i.test(t.trim());
+  const sellos = partes.filter(esSello), desc = partes.filter(t => !esSello(t)).join(" · ");
+  const resto = lineas.slice(1);
+  const ci = resto.findIndex(l => /^Hasta \d+ huéspedes/i.test(l));
+  const cap = ci >= 0 ? resto.splice(ci, 1)[0] : "";
+  const p = el("div", { className: "note" });
+  if (sellos.length) p.append(el("div", { className: "sellos" }, sellos.map(t => el("span", { textContent: t.trim() }))));
+  if (cap) {
+    const d = el("div", { className: "cap" });
+    cap.split(/(\d+ huéspedes|\d+ camas)/i).forEach((t, k) => d.append(k % 2 ? el("b", { textContent: t }) : document.createTextNode(t)));
+    p.append(d);
+  }
+  const cuerpo = [desc, ...resto].filter(t => t.trim()).join("\n");
+  if (cuerpo) p.append(el("div", { className: "desc", textContent: cuerpo }));
+  return p;
+}
+
 function filaFav(i, pos) {
   const foto = (i.fotos || [])[0];
   const datos = [i.noDisponible && "🚫 No disponible", i.etiqueta && "🏷️ " + i.etiqueta, i.fechas && "📅 " + i.fechas].filter(Boolean).join(" · ");
   const u = safeUrl(i.link);
-  const c = el("div", { className: "fila" + (i.noDisponible ? " off" : "") }, [
+  const c = el("div", { className: "fila" + (i.noDisponible ? " off" : "") + (pos >= 1 && pos <= 3 ? " p" + pos : "") }, [
     el("span", { className: "num", textContent: pos || "–" }),
     foto ? el("img", { className: "mini", src: foto, alt: "", loading: "lazy" }) : el("div", { className: "mini", textContent: "🏡" }),
     el("div", { className: "info" }, [
@@ -370,7 +391,7 @@ function card(i) {
 
   const c = el("div", { className: "card" + (i.noDisponible ? " off" : "") }, [ph, el("div", { className: "body" }, [
     el("h3", { textContent: i.nombre }), precio, chips, favs,
-    i.notas ? el("p", { className: "note", textContent: i.notas }) : "", row])]);
+    i.notas ? notaRica(i.notas) : "", row])]);
   c.dataset.id = i.id;
   return c;
 }
