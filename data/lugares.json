@@ -236,6 +236,24 @@
         "img/lugares/villa-verde-apaneca/6.jpg",
         "img/lugares/villa-verde-apaneca/7.jpg"
       ]
+    },
+    {
+      "id": "casabianca-cobanos",
+      "etiqueta": "Playa",
+      "nombre": "CasaBianca 72A · Los Cóbanos (playa)",
+      "link": "https://www.airbnb.com.sv/rooms/51384399?check_in=2026-12-17&check_out=2026-12-18&guests=7&adults=7",
+      "precio": 262,
+      "fechas": "Jue 17→Vie 18",
+      "notas": "Casa de playa entera en una comunidad privada con seguridad 24/7 en Los Cóbanos, Sonsonate · ★ 4.84 · Favorito entre huéspedes\nHasta 15 huéspedes · 4 habitaciones · 8 camas (king, queen, matrimonial, individuales) · 2 baños\nPiscina privada con luces de noche, playa a ~2 min a pie por la puerta trasera, patio grande para voleibol, pérgola y hamaca, cocina y comedor al aire libre, parrilla, aire acondicionado en todos los cuartos, juegos de mesa, toallas y básicos de playa (sillas, sombrilla), parqueo amplio\nFecha: es la noche disponible más cercana (hoy 16→17 ya no aparece). Tarifa no reembolsable.\nOjo: cobran $2 por persona en la entrada de la comunidad ($14 los 7) y piden llenar un formulario antes de llegar. El agua de la comunidad se corta de noche (usan un tanque de reserva; no dejar llaves abiertas). La puerta a la playa cierra a las 6 p. m. (se entra por el parque). Silencio de 10 p. m. a 6 a. m.; no fiestas, no mascotas, no fumar. No tiene detectores de humo ni de monóxido. Una reseña menciona que el refri tardó en enfriar.\nConfirmar disponibilidad y precio final en Airbnb.",
+      "fotos": [
+        "img/lugares/casabianca-cobanos/1.jpg",
+        "img/lugares/casabianca-cobanos/2.jpg",
+        "img/lugares/casabianca-cobanos/3.jpg",
+        "img/lugares/casabianca-cobanos/4.jpg",
+        "img/lugares/casabianca-cobanos/5.jpg",
+        "img/lugares/casabianca-cobanos/6.jpg",
+        "img/lugares/casabianca-cobanos/7.jpg"
+      ]
     }
   ]
 }
