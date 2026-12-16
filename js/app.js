@@ -430,6 +430,7 @@ function editarGasto(g) {
   }, o => store.guardarGasto(g ? { id: g.id, ...o } : { id: "g" + Date.now(), ...o, t: Date.now(), por: quien }));
 }
 
+const abiertos = new Set(); /* categorías desplegadas en el Resumen (se mantiene al redibujar) */
 function renderPresupuesto(m) {
   m.append(el("p", { className: "hint", textContent: "Pongan el monto total de cada gasto para todo el grupo; se divide entre " + DIV + "." }));
 
@@ -456,11 +457,11 @@ function renderPresupuesto(m) {
     const lista = gs.filter(g => catDe(g) === c.id);
     if (!lista.length) return;
     const sub = lista.reduce((s, g) => s + g.montoN, 0);
-    totales.push([c.icono + " " + c.nombre, sub]);
+    totales.push([c.icono + " " + c.nombre, sub, c.id, lista]);
     const caja = el("div", { className: "caja" }, [el("h3", { textContent: c.icono + " " + c.nombre })]);
     lista.forEach(g => caja.append(el("div", { className: "gasto" }, [
       el("span", { className: "concepto" }, [el("strong", { textContent: g.concepto }), ...(PERSONAS[g.por] ? [el("small", { textContent: "Lo agregó " + PERSONAS[g.por].nombre })] : [])]),
-      el("span", { className: "monto", textContent: dinero(g.montoN) }),
+      el("span", { className: "monto" }, [el("b", { textContent: dinero(g.montoN) }), el("small", { textContent: cu(g.montoN) + " c/u" })]),
       boton("✏️", "Editar gasto", () => editarGasto(g), "sm"),
       boton("🗑️", "Eliminar gasto", () => { if (confirm("¿Eliminar \"" + g.concepto + "\"?")) store.borrarGasto(g.id); }, "sm")
     ])));
@@ -474,16 +475,31 @@ function renderPresupuesto(m) {
   const general = otros + (airbnb || 0);
   const fila = (nombre, total, clase) => el("tr", { className: clase || "" }, [
     el("td", { textContent: nombre }), el("td", { textContent: dinero(total) }), el("td", { textContent: cu(total) })]);
+  const tbody = el("tbody");
+  const filasCat = [];
+  totales.forEach(([nombre, sub, id, lista]) => {
+    const f = fila("", sub, "cat");
+    const flecha = el("span", { className: "flechita", textContent: "▸" });
+    f.firstChild.append(flecha, document.createTextNode(" " + nombre + " "), el("small", { textContent: "(" + lista.length + ")" }));
+    const det = lista.map(g => fila(g.concepto, g.montoN, "det"));
+    const pintar = () => { const ab = abiertos.has(id); flecha.textContent = ab ? "▾" : "▸"; f.classList.toggle("abierta", ab); det.forEach(d => d.hidden = !ab); };
+    f.onclick = () => { abiertos.has(id) ? abiertos.delete(id) : abiertos.add(id); pintar(); pintarBtn(); };
+    f.title = "Ver detalle";
+    pintar(); filasCat.push([id, pintar]);
+    tbody.append(f, ...det);
+  });
+  if (totales.length > 1) tbody.append(fila("Total gastos", otros, "parcial"));
+  tbody.append(fila("🏡 Airbnb", airbnb || 0), fila("🎄 Total general", general, "general"));
+  const btn = el("button", { className: "detalle", type: "button" });
+  const todos = () => totales.length && totales.every(t => abiertos.has(t[2]));
+  const pintarBtn = () => { btn.textContent = todos() ? "▴ Contraer" : "▾ Expandir"; };
+  btn.onclick = () => { const cerrar = todos(); totales.forEach(t => cerrar ? abiertos.delete(t[2]) : abiertos.add(t[2])); filasCat.forEach(x => x[1]()); pintarBtn(); };
+  pintarBtn();
   m.append(el("div", { className: "caja resumen" }, [
-    el("h3", { textContent: "🧾 Resumen" }),
+    el("div", { className: "cab" }, [el("h3", { textContent: "🧾 Resumen" }), ...(totales.length ? [btn] : [])]),
     el("table", {}, [
       el("thead", {}, [el("tr", {}, [el("th"), el("th", { textContent: "Total" }), el("th", { textContent: "Por persona" })])]),
-      el("tbody", {}, [
-        ...totales.map(t => fila(t[0], t[1])),
-        ...(totales.length > 1 ? [fila("Total gastos", otros, "parcial")] : []),
-        fila("🏡 Airbnb", airbnb || 0),
-        fila("🎄 Total general", general, "general")
-      ])
+      tbody
     ])
   ]));
 }

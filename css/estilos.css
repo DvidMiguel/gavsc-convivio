@@ -80,7 +80,9 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .caja h3+.gasto{border-top:0}
 .gasto .concepto{flex:1;min-width:0;display:grid}
 .gasto .concepto small{color:var(--mut);font-size:.78rem}
-.gasto .monto{font-weight:bold;white-space:nowrap}
+.gasto .monto{white-space:nowrap;display:grid;text-align:right;line-height:1.2}
+.gasto .monto b{font-weight:bold}
+.gasto .monto small{color:var(--mut);font-size:.78rem}
 .ic.sm{font-size:1.1rem;padding:2px}
 .subtotal{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:4px;padding-top:8px;font-weight:bold;color:var(--green);flex-wrap:wrap}
 .resumen{border:2px solid var(--gold)}
@@ -88,6 +90,15 @@ footer button{border:0;background:transparent;color:var(--mut);text-decoration:u
 .resumen th{text-align:right;color:var(--mut);font-weight:normal;font-size:.8rem;padding:0 4px 4px}
 .resumen td{padding:7px 4px;border-top:1px dashed var(--line)}
 .resumen td+td{text-align:right;white-space:nowrap}
+.resumen .cab{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.resumen .cab h3{margin-bottom:0}
+.resumen .cab{margin-bottom:8px}
+.resumen .detalle{flex:0 0 auto;font:inherit;font-size:.82rem;background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:4px 12px;cursor:pointer}
+.resumen tr.cat{cursor:pointer}
+.resumen tr.cat small{color:var(--mut);font-size:.78rem}
+.resumen .flechita{display:inline-block;width:1em;color:var(--gold)}
+.resumen tr.det td{font-size:.84rem;color:var(--mut);border-top:1px dotted var(--line);padding:5px 4px}
+.resumen tr.det td:first-child{padding-left:1.6em}
 .resumen tr.parcial td{font-style:italic;color:var(--mut)}
 .resumen tr.general td{border-top:2px solid var(--gold);font-weight:bold;font-size:1.08rem;color:var(--red)}
 .ph.g{aspect-ratio:3/2;max-height:none}
