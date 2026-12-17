@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itinerario navideño</title>
+<style>
+  :root{--verde:#0f3b2b;--verde2:#0b2a1f;--crema:#fbf3e4;--oro:#e2b04a;--rojo:#c3262f;--verdeV:#2a9d6a;--tinta:#123d2c;--gris:#5d6660}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--verde2);font-family:"DejaVu Sans",Verdana,system-ui,sans-serif;color:var(--crema)}
+  .lienzo{width:540px;margin:0 auto;position:relative;overflow:hidden;padding:0 0 40px;
+    background:linear-gradient(180deg,#165540 0%,#0f3b2b 30%,#0b2a1f 100%)}
+  .luces{position:absolute;top:0;left:0;width:100%;height:70px}
+  .nieve{position:absolute;border-radius:50%;background:#fff;opacity:.35}
+  header{text-align:center;padding:72px 20px 30px;position:relative;z-index:1}
+  .pre{font-family:"DejaVu Serif",Georgia,serif;font-style:italic;color:var(--oro);font-size:25px;letter-spacing:.5px}
+  h1{font-family:"DejaVu Serif",Georgia,serif;font-weight:bold;font-size:50px;line-height:1.05;color:var(--crema);margin-top:2px}
+  .fecha{display:inline-block;margin-top:16px;max-width:440px;line-height:1.4;border:1.5px solid var(--oro);border-radius:999px;padding:7px 18px;font-size:14px;color:var(--crema)}
+  .linea{position:relative;z-index:1;padding:12px 26px 0 0}
+  .linea::before{content:"";position:absolute;left:154.5px;top:20px;bottom:10px;border-left:3px dashed var(--oro);opacity:.9}
+  .item{display:grid;grid-template-columns:130px 28px 1fr;align-items:center;gap:0 12px;margin-bottom:12px;position:relative}
+  .hora{text-align:right;line-height:1.15}
+  .hora b{display:block;font-family:"DejaVu Serif",Georgia,serif;font-size:17px;color:var(--crema)}
+  .hora span{font-size:12px;color:var(--oro)}
+  .punto{width:18px;height:18px;border-radius:50%;justify-self:center;border:3px solid #123f2e;box-shadow:0 0 0 2px #1d5a43,0 0 10px rgba(226,176,74,.45);position:relative;z-index:1}
+  .tarjeta{background:var(--crema);border-radius:12px;padding:12px 16px 12px 20px;position:relative;box-shadow:0 4px 10px rgba(0,0,0,.25);border-left:6px solid var(--c)}
+  .tarjeta h2{font-family:"DejaVu Serif",Georgia,serif;font-weight:bold;font-size:18px;line-height:1.2;color:var(--tinta)}
+  .tarjeta p{font-size:12.5px;line-height:1.4;color:var(--gris);margin-top:4px}
+  .chip{display:inline-block;margin-top:6px;background:var(--rojo);color:#fff;font-weight:bold;font-size:11.5px;border-radius:999px;padding:3px 9px}
+  .tarjeta.destacada{background:var(--rojo);border-left:0}
+  .tarjeta.destacada h2{color:var(--crema)}
+  .tarjeta.destacada p{color:#f6d79a}
+  .traslado{font-style:italic;font-size:13.5px;color:var(--crema);display:flex;align-items:center;gap:10px}
+  .traslado svg{flex:0 0 18px}
+  .item.mini .hora b{display:none}
+  .item.mini .hora span{display:block}
+  .item.mini .punto{width:12px;height:12px;border:0;background:var(--oro);box-shadow:none}
+  .dia{position:relative;z-index:1;text-align:center;margin:18px 0 16px 26px}
+  .dia span{display:inline-block;background:var(--oro);color:var(--verde2);font-family:"DejaVu Serif",Georgia,serif;font-weight:bold;font-size:19px;border-radius:999px;padding:6px 22px;box-shadow:0 0 0 6px #0f3b2b}
+  .dia:first-child{margin-top:4px}
+  footer{position:relative;z-index:1;text-align:center;margin-top:24px;font-family:"DejaVu Serif",Georgia,serif;font-style:italic;color:var(--oro);font-size:18px}
+</style>
+</head>
+<body>
+<div class="lienzo" id="lienzo">
+  <svg class="luces" id="luces" viewBox="0 0 540 70" preserveAspectRatio="none"></svg>
+  <header>
+    <div class="pre" id="pre"></div>
+    <h1 id="titulo"></h1>
+    <div class="fecha" id="fecha"></div>
+  </header>
+  <div class="linea" id="linea"></div>
+  <footer id="cierre"></footer>
+</div>
+<script>
+/* ======== EDITA AQUÍ ======== */
+const GUIA = {
+  pre: "Nuestro",
+  titulo: "Convivio GAVSC",
+  fecha: "Jueves 17 y viernes 18 de diciembre · Casa A, Juayúa",
+  cierre: "¡Feliz Navidad, GAVSC!",
+  /* tipo: normal | destacada | traslado | dia.  color: rojo | oro | verde */
+  items: [
+    { tipo: "dia", titulo: "Jueves 17" },
+    { de: "10:30", a: "salida", titulo: "Salida de CDO", nota: "Cada carro sale con sus compras", color: "rojo" },
+    { de: "10:30", a: "12:30", tipo: "traslado", titulo: "Traslado a Juayúa (~2 h)" },
+    { de: "12:30", a: "1:30", titulo: "Almuerzo en Juayúa", nota: "Nos juntamos en el parque central", color: "oro" },
+    { de: "1:30", a: "2:00", titulo: "Súper en Juayúa", nota: "Hielo y lo que haga falta", color: "verde" },
+    { de: "2:00", a: "2:10", tipo: "traslado", titulo: "Traslado a Salcoatitán" },
+    { de: "2:10", a: "2:40", titulo: "Yuca de Salcoatitán", nota: "La compramos para la cena", color: "rojo" },
+    { de: "2:40", a: "3:00", tipo: "traslado", titulo: "Traslado a la Casa A (~20 min)" },
+    { de: "3:00", a: "4:00", titulo: "Check-in e instalarnos", chip: "Check-in desde las 3 PM", color: "oro" },
+    { de: "4:00", a: "5:30", titulo: "Café o chocolate con pan", nota: "En la terraza con vista a los volcanes", color: "verde" },
+    { de: "5:30", a: "7:00", titulo: "Ocio", nota: "Juegos de mesa, mojitos de Benja y el atardecer (~5:30)", color: "rojo" },
+    { de: "7:00", a: "8:00", tipo: "destacada", titulo: "Cena: yuca de Salcoatitán", nota: "Todos a la mesa" },
+    { de: "8:00", a: "9:30", titulo: "PowerPoint Party", nota: "Laptop y cable HDMI a la TV", color: "oro" },
+    { de: "9:30", a: "en adelante", titulo: "Karaoke y bebidas", nota: "Mojitos, música y plática chill", color: "verde" },
+    { tipo: "dia", titulo: "Viernes 18" },
+    { de: "8:30", a: "9:30", titulo: "Desayuno", nota: "Lo que llevamos desde casa", color: "rojo" },
+    { de: "9:30", a: "11:00", titulo: "Café, fotos y descanso", color: "oro" },
+    { de: "11:00", a: "11:45", titulo: "Recoger y limpiar", nota: "Trastes, basura y revisar que no quede nada", color: "verde" },
+    { de: "11:45", a: "check-out", tipo: "destacada", titulo: "Check-out", nota: "Antes de las 12 PM" },
+    { de: "11:45", a: "2:00", tipo: "traslado", titulo: "Regreso a casa (~2 h)" }
+  ]
+};
+/* ============================ */
+const C = { rojo: "#c3262f", oro: "#e2b04a", verde: "#2a9d6a", blanco: "#fbf3e4" };
+const $ = id => document.getElementById(id);
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+$("pre").textContent = GUIA.pre; $("titulo").textContent = GUIA.titulo; $("fecha").textContent = GUIA.fecha; $("cierre").textContent = GUIA.cierre;
+document.title = GUIA.titulo;
+
+/* Línea del tiempo */
+GUIA.items.forEach(it => {
+  if (it.tipo === "dia") { const f = el("div", "dia"); f.append(el("span", "", it.titulo)); $("linea").append(f); return; }
+  const fila = el("div", "item" + (it.tipo === "traslado" ? " mini" : ""));
+  const hora = el("div", "hora"); hora.append(el("b", "", it.de), el("span", "", it.tipo === "traslado" ? it.de + "\n" : it.a));
+  if (it.tipo === "traslado") { hora.innerHTML = ""; const s1 = el("span", "", it.de), s2 = el("span", "", it.a); hora.append(s1, s2); }
+  const color = it.tipo === "destacada" ? C.blanco : (C[it.color] || C.rojo);
+  const punto = el("div", "punto"); if (it.tipo !== "traslado") punto.style.background = color;
+  let cuerpo;
+  if (it.tipo === "traslado") {
+    cuerpo = el("div", "traslado");
+    cuerpo.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18"><path d="M13 2a8 8 0 1 0 0 16" fill="none" stroke="#e2b04a" stroke-width="2" stroke-dasharray="3 2"/></svg>';
+    cuerpo.append(document.createTextNode(it.titulo));
+  } else {
+    cuerpo = el("div", "tarjeta" + (it.tipo === "destacada" ? " destacada" : ""));
+    cuerpo.style.setProperty("--c", color);
+    cuerpo.append(el("h2", "", it.titulo));
+    if (it.chip) cuerpo.append(el("span", "chip", it.chip));
+    if (it.nota) cuerpo.append(el("p", "", it.nota));
+  }
+  fila.append(hora, punto, cuerpo); $("linea").append(fila);
+});
+
+/* Luces arriba */
+const svg = $("luces"), ns = "http://www.w3.org/2000/svg";
+const mk = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const y = x => 14 + 16 * Math.sin(x / 540 * Math.PI * 3.2 + .6) + 6;
+let d = "M0 " + y(0); for (let x = 6; x <= 540; x += 6) d += " L" + x + " " + y(x).toFixed(1);
+svg.append(mk("path", { d, fill: "none", stroke: "#08160f", "stroke-width": 2.5 }));
+const col = ["#e2b04a", "#2a9d6a", "#fbf3e4", "#c3262f"];
+for (let i = 0, x = 12; x < 540; x += 22, i++) {
+  const yy = y(x) + 9;
+  svg.append(mk("circle", { cx: x, cy: yy + 3, r: 12, fill: col[i % 4], opacity: .18 }));
+  svg.append(mk("rect", { x: x - 3, y: yy - 7, width: 6, height: 5, rx: 1, fill: "#08160f" }));
+  svg.append(mk("ellipse", { cx: x, cy: yy + 3, rx: 6, ry: 8, fill: col[i % 4] }));
+  svg.append(mk("ellipse", { cx: x - 2, cy: yy, rx: 1.6, ry: 2.6, fill: "#fff", opacity: .55 }));
+}
+
+/* Nieve (fija, para que la imagen salga igual cada vez) */
+let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+const L = $("lienzo");
+for (let i = 0; i < 60; i++) { const n = el("span", "nieve"); const t = 2 + r() * 4; n.style.cssText = `width:${t}px;height:${t}px;left:${r() * 100}%;top:${r() * 100}%`; L.append(n); }
+</script>
+</body>
+</html>
