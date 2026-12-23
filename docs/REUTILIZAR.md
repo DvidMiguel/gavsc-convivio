@@ -117,7 +117,7 @@ async function huella(palabra) {
 
 - Normaliza: sin espacios extra y en minúsculas (así "Feliz Navidad " = "feliz navidad").
 - La **sal** es `APP + ":"`, así la misma palabra da otra huella en otro proyecto → datos separados.
-  (En descanso la sal es literal `"descanso-navideno:"` y no normaliza espacios internos.)
+  (En descanso la sal es el texto fijo `"descanso-navideno:"`, con la misma normalización.)
 - `clave.html` es una página mínima: input password → **Calcular** → textarea con la huella → **Copiar**.
   El usuario la abre en el sitio publicado y pega la huella en las reglas.
 
